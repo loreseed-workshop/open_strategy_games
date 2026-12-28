@@ -1,3 +1,10 @@
+// Open Strategy Games | print palette
+#let pine = rgb("#133b36")
+#let rust = rgb("#a33822")
+#let paper = rgb("#f3f5ef")
+#let serif = ("Lora", "Libertinus Serif")
+#let sans = ("Montserrat", "DejaVu Sans")
+#let mono = ("DejaVu Sans Mono", "Liberation Mono")
 // ============================================
 // 0. QUARTO COMPATIBILITY DEFINITIONS
 // ============================================
@@ -30,14 +37,14 @@
   breakable: true,
   width: 100%,
   fill: body_background_color,
-  stroke: (left: 3pt + icon_color),
+  stroke: (left: 2pt + rust),
   inset: (left: 12pt, right: 10pt, top: 8pt, bottom: 8pt),
   above: 1em,
   below: 1em,
 )[
   #if title != none {
     block(below: 4pt)[
-      #text(weight: "bold", fill: icon_color)[
+      #text(weight: "bold", font: sans, fill: pine)[
         #if icon != none [#icon #h(3pt)]
         #title
       ]
@@ -48,13 +55,13 @@
 
 // Pandoc syntax-highlighted code block wrapper
 #let Skylighting(lines) = block(
-  fill: luma(246),
+  fill: paper,
   width: 100%,
   inset: (x: 8pt, y: 6pt),
   radius: 2pt,
   breakable: true,
 )[
-  #set text(font: ("Courier New", "Courier", "monospace"), size: 0.9em)
+  #set text(font: mono, size: 0.9em)
   #lines.join(linebreak())
 ]
 
@@ -92,175 +99,88 @@
 #let WarningTok(content) = text(fill: rgb("#60a0b0"), weight: "bold", style: "italic")[#content]
 
 // ============================================
-// 1. CONFIGURATION
-// ============================================
+// 6 × 9 in. Keep running matter outside the text area.
+#let book = [$title$]
+#set page(width: 6in, height: 9in, binding: left,
+  margin: (inside: 54pt, outside: 44pt, top: 57pt, bottom: 56pt))
+#set text(font: serif, size: 10.5pt, fill: rgb("#202c29"), lang: "en")
+#set par(leading: 0.62em, spacing: 0.8em, justify: false)
+#show link: set text(fill: rgb("#096259"))
+#let label-text(body) = text(font: sans, size: 8pt, weight: 600,
+  tracking: 0.09em, fill: rust, upper(body))
 
-// Font definitions
-#let font-main = "Lora"
-#let font-title = "Montserrat"
-#let font-heading = "Montserrat"
-
-// Page dimensions
-#let page-dims = (
-  width: 6in,
-  height: 9in,
-  margins: (
-    left: 0.75in,
-    right: 0.625in,
-    top: 1.2in,
-    bottom: 1in
-  )
+// Cover
+#grid(columns: (1fr, auto), align: horizon,
+  label-text[Open Strategy Games],
+  $if(cover-logo)$image("$cover-logo$", width: 34pt)$else$[]$endif$
 )
-
-// Set page properties for the entire document
-#set page(
-  width: page-dims.width,
-  height: page-dims.height,
-  margin: page-dims.margins
-)
-
-// Pagebreaks before H1 are injected by the typst-pagebreak-h1.lua Lua filter
-// as top-level raw blocks (show rules cannot contain pagebreaks in Typst).
-#show heading.where(level: 1): it => {
-  v(5em)
-  set text(font: font-title, size: 16pt, hyphenate: false, weight: "bold")
-  it
-  v(2em)
-}
-
-
-#show heading.where(level: 2): set text(font: font-heading, size: 14pt, hyphenate: false, weight: "semibold")
-#show heading.where(level: 3): set text(font: font-heading, size: 12pt, hyphenate: false, weight: "medium")
-
-// Keep list items together with some flexibility
-#show list: it => {
-  set block(above: 1em, below: 1em)
-  it
-}
-
-#show list.item: it => {
-  block(
-    breakable: false,
-    above: 0.8em,
-    below: 0.8em,
-    it
-  )
-}
-
-// Table styling
-#set table(
-  stroke: none,
-  fill: (col, row) => {
-    if row == 0 {
-      // Header row: no background
-      none
-    } else if calc.odd(row) {
-      // Odd body rows (1, 3, ...): light grey background
-      luma(240)
-    }
-  }
-)
-#show table.cell.where(y: 0): set text(weight: "bold")
-
-// Make all tables span the full width of the page
-// Note: For Quarto-generated tables, you may also need to set:
-// format:
-//   typst:
-//     tbl-colwidths: auto
-// in your _quarto.yml or document front matter
-#show figure.where(kind: table): it => {
-  block(width: 100%, it)
-}
-#show table: set align(center)
-
-
-// Widow and orphan control
-#set par(
-  first-line-indent: 0pt,
-  hanging-indent: 0pt,
-  justify: true
-)
-
-// Body text
-#set text(font: font-main, size: 11pt)
-
-// ============================================
-// 2. TITLE PAGE (no page number)
-// ============================================
-#set page(numbering: none, footer: none)
-
-#align(right)[
-  #set par(justify: false)
-  $if(cover-logo)$
-  #v(12em)
-  #image("$cover-logo$", width: 0.75in)
-  #v(1.5em)
-  $else$
-  #v(14em)
+#v(8pt)
+#line(length: 100%, stroke: 1.5pt + pine)
+#v(1fr)
+#block(width: 100%)[
+  #set par(leading: 0.35em)
+  #text(font: serif, weight: 600, size: 32pt, fill: pine, hyphenate: false, book)
+  $if(subtitle)$
+  #v(12pt)
+  #text(font: sans, size: 13pt, fill: pine)[$subtitle$]
   $endif$
-  #text(font: font-title, size: 22pt, weight: "black", fill: black, hyphenate: false)[
-    $title$
-  ]
-  #v(-0.7em)
-  #text(font: font-title, size: 12pt, weight: "bold")[
-    $subtitle$
-  ]
 ]
+#v(1.4fr)
+#line(length: 36pt, stroke: 3pt + rust)
+#v(7pt)
+#text(size: 13pt, weight: 600)[$for(author)$$author$$sep$, $endfor$]
+#v(4pt)
+#label-text[Version $version$] #h(1fr) $if(license)$#label-text[CC BY-SA 4.0]$endif$
 
-#align(center)[  
-  #v(15em)
-  #text(font: font-main, size: 11pt)[
-    Version: $version$
-  ]
-]
-
-// Ensure blank page after cover (title page on right, blank on left, TOC starts on right)
-//#pagebreak()
-
-// ============================================
-// 3. TABLE OF CONTENTS (lowercase Roman numerals)
-// ============================================
-#set page(
-  numbering: "i",
-  footer: context [
-    #line(length: 100%, stroke: 0.5pt + gray)
-    #v(4pt)
-    #set text(font: font-heading, size: 11pt, weight: "bold")
-    #align(if calc.odd(here().page()) { right } else { left })[
-      #counter(page).display("i")
-    ]
-  ]
-)
-
-#counter(page).update(1)
-
+// Mirror the folio at the outside edge.
+#let folio(style) = context {
+  let num = text(font: sans, weight: 700, fill: rust, size: 10pt, counter(page).display(style))
+  let name = text(font: sans, size: 8pt, fill: pine, book)
+  set par(leading: 2pt)
+  line(length: 100%, stroke: 0.5pt + pine)
+  v(5pt)
+  if calc.odd(here().page()) [#name #h(1fr) #num] else [#num #h(1fr) #name]
+}
 $if(toc)$
-// Use a show rule for the outline title for more flexibility
-#show outline: set text(font: font-main, size: 10.5pt)
-
-// Make level 1 entries in the TOC bold
-#show outline.entry.where(level: 1): it => strong(it)
-#outline(title: [$toc-title$], depth: $toc-depth$)
+#set page(numbering: "i", footer: folio("i"))
+#counter(page).update(1)
+#label-text[Open Strategy Games]
+#v(6pt)
+#text(size: 24pt, weight: 600, fill: pine)[Contents]
+#v(14pt)
+#show outline: set text(size: 10pt)
+#show outline.entry.where(level: 1): set text(weight: 600, fill: pine)
+#outline(title: none, depth: $toc-depth$)
 $endif$
 
 #pagebreak(to: "odd")
-
-// ============================================
-// 4. BODY (Arabic numerals, restart at 1)
-// ============================================
-// Switch to arabic numerals starting from page 1
-#set page(
-  numbering: "1",
-  footer: context [
-    #line(length: 100%, stroke: 0.5pt + gray)
-    #v(4pt)
-    #set text(font: font-heading, size: 11pt, weight: "bold")
-    #align(if calc.odd(here().page()) { right } else { left })[
-      #counter(page).display()
-    ]
-  ]
-)
-
+#set page(numbering: "1", footer: folio("1"))
 #counter(page).update(1)
-
+#set par(justify: true)
+#show heading: set text(font: sans, weight: 600, fill: pine, hyphenate: false)
+#show heading: set par(justify: false, leading: 0.36em)
+#show heading: set block(above: 1.35em, below: 0.65em, sticky: true)
+#show heading.where(level: 1): set text(font: serif, size: 22pt, weight: 600)
+#show heading.where(level: 2): set text(font: serif, size: 16pt, weight: 600)
+#show heading.where(level: 3): set text(size: 11pt, fill: rust)
+#show heading.where(level: 4): set text(size: 10pt)
+#set list(indent: 3pt, body-indent: 6pt, marker: text(fill: rust)[•])
+#show table: it => {
+  let dense = type(it.columns) == array and it.columns.len() >= 5
+  set text(font: sans, size: if dense { 7.5pt } else { 8.5pt }, hyphenate: true)
+  set table(inset: (x: 2pt, y: 4pt)) if dense
+  it
+}
+#show table: set par(justify: false, leading: 0.45em)
+#set table(inset: (x: 4pt, y: 5pt), stroke: none,
+  fill: (x, y) => if y == 0 { pine } else if calc.odd(y) { paper })
+#show table.cell.where(y: 0): set text(weight: 700, fill: white)
+#show raw: set text(font: mono, size: 0.85em, fill: pine)
+// Preserve indentation and hard breaks, allow long log entries to wrap.
+#show raw.where(block: true): it => block(width: 100%, breakable: true,
+  fill: paper, stroke: (left: 1.5pt + pine), inset: (x: 8pt, y: 7pt))[
+  #set par(justify: false, leading: 0.45em, hanging-indent: 1.2em)
+  #set text(font: mono, size: 8pt, fill: pine, hyphenate: false, ligatures: false)
+  #it.text.split("\n").map(row => row.replace(regex("^ +"), m => "\u{a0}" * m.text.len())).join(linebreak())
+]
 $body$

@@ -16,14 +16,11 @@ jobs:
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
-      - name: Install Lora and Montserrat fonts for Typst
+      - name: Install print typefaces
         run: |
-          mkdir -p ~/.local/share/fonts
-          curl -sL "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/Lora%5Bwght%5D.ttf" \
-            -o ~/.local/share/fonts/Lora.ttf
-          curl -sL "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" \
-            -o ~/.local/share/fonts/Montserrat.ttf
-          fc-cache -fv
+          python3 -m pip install fonttools==4.59.2
+          python3 .github/scripts/print-fonts.py
+          fc-cache -f
 
       - uses: quarto-dev/quarto-actions/publish@v2
         with:
