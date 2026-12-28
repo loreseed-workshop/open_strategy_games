@@ -106,7 +106,7 @@
 #set text(font: serif, size: 10.5pt, fill: rgb("#202c29"), lang: "en")
 #set par(leading: 0.62em, spacing: 0.8em, justify: false)
 #show link: set text(fill: rgb("#096259"))
-#let label-text(body) = text(font: sans, size: 8pt, weight: 650,
+#let label-text(body) = text(font: sans, size: 8pt, weight: 600,
   tracking: 0.09em, fill: rust, upper(body))
 
 // Cover
@@ -130,7 +130,7 @@
 #v(7pt)
 #text(size: 13pt, weight: 600)[$for(author)$$author$$sep$, $endfor$]
 #v(4pt)
-#label-text[Version $version$] #h(1fr) #label-text[$license$]
+#label-text[Version $version$] #h(1fr) $if(license)$#label-text[CC BY-SA 4.0]$endif$
 
 // Mirror the folio at the outside edge.
 #let folio(style) = context {
@@ -157,7 +157,7 @@ $endif$
 #set page(numbering: "1", footer: folio("1"))
 #counter(page).update(1)
 #set par(justify: true)
-#show heading: set text(font: sans, weight: 650, fill: pine, hyphenate: false)
+#show heading: set text(font: sans, weight: 600, fill: pine, hyphenate: false)
 #show heading: set par(justify: false, leading: 0.36em)
 #show heading: set block(above: 1.35em, below: 0.65em, sticky: true)
 #show heading.where(level: 1): set text(font: serif, size: 22pt, weight: 600)
@@ -165,7 +165,12 @@ $endif$
 #show heading.where(level: 3): set text(size: 11pt, fill: rust)
 #show heading.where(level: 4): set text(size: 10pt)
 #set list(indent: 3pt, body-indent: 6pt, marker: text(fill: rust)[•])
-#show table: set text(font: sans, size: 8.5pt)
+#show table: it => {
+  let dense = type(it.columns) == array and it.columns.len() >= 5
+  set text(font: sans, size: if dense { 7.5pt } else { 8.5pt }, hyphenate: true)
+  set table(inset: (x: 2pt, y: 4pt)) if dense
+  it
+}
 #show table: set par(justify: false, leading: 0.45em)
 #set table(inset: (x: 4pt, y: 5pt), stroke: none,
   fill: (x, y) => if y == 0 { pine } else if calc.odd(y) { paper })
