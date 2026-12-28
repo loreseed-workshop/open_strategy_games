@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - assets/osg-social.png
+    - assets/passes.svg
+    - docs/assets/logo.svg
   render:
     - index.qmd
     - "docs/**/*.md"
@@ -13,8 +17,13 @@ website:
   title: "Open Strategy Games"
   description: "A reference for faction-scale, argument-driven play"
   site-url: "https://openstrategygames.github.io/"
-  repo-url: "https://github.com/openstrategygames/osg_resources"
+  repo-url: "https://github.com/openstrategygames/openstrategygames.github.io"
   repo-actions: [issue]
+
+  image: /assets/osg-social.png
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
 
   navbar:
     left:
