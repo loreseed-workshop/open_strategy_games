@@ -1,6 +1,6 @@
 ---
-pagetitle: "Open Strategy Games"
-description: "A reference for faction-scale, argument-driven play"
+pagetitle: Open Strategy Games
+description: "Lead a faction through a shared crisis. Learn how to play, run a group game or start a solo session with Contested Ground."
 page-layout: full
 format:
   html:
@@ -8,44 +8,41 @@ format:
 format-links: false
 ---
 
-::: {.text-center .py-5}
-![](docs/assets/logo.svg){width="120px" fig-alt="Open Strategy Games logo" fig-align="center"}
-
-# [Open Strategy Games]{style="color: black;"}
-
-A reference for faction-scale, argument-driven play
-:::
-
-::: {.grid .gap-4 .py-4}
-
-::: {.g-col-12 .g-col-md-4}
-::: {.card .p-4 .h-100}
-#### 📖 Learn
-
-[Read the Open Strategy Games Handbook](docs/osg_handbook.html) — the complete guide to running and designing OSG sessions.
-:::
-:::
-
-::: {.g-col-12 .g-col-md-4}
-::: {.card .p-4 .h-100}
-#### ⚔️ Play
-
-[Contested Ground](docs/contested_ground.html) is a ready-to-use rules framework built on the OSG format.
-:::
-:::
-
-::: {.g-col-12 .g-col-md-4}
-::: {.card .p-4 .h-100}
-#### 📋 Log
-
-[Factionlog](docs/factionlog.html) is the standard notation for recording OSG session events.
-:::
-:::
-
-:::
-
----
-
-Open Strategy Games are faction-scale, argument-driven games where players control organisations rather than individuals, resolve conflict through reasoned argument and probability, and build shared history through play.
-
-*The Open Strategy Game format was defined by Chris McDowall, originating in the Matrix Game tradition established by Chris Engle and Tom Mouat. Logo by [Delapouite](https://delapouite.com) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).*
+```{=html}
+<div class="osg">
+<div class="osg-opening">
+<div>
+<div class="osg-label"><img src="docs/assets/logo.svg" width="46" height="46" alt="">A field guide to faction play</div>
+<h1>Open Strategy<br>Games</h1>
+<p>You control a faction in a crisis. You can promise your allies anything. When the turn comes, you get <strong>one action</strong>.</p>
+<p>Say what you’ll do, what you want to happen and why it might work. The Referee weighs your case against the situation, rolls when there’s opposition and reports what changed.</p>
+<div class="osg-actions"><a href="docs/contested_ground.html">Play with a group ↗</a><a href="docs/solo_mode.html">Play solo ↗</a></div>
+</div>
+<figure class="osg-map">
+<img src="assets/passes.svg" alt="Caldrath’s army is camped north of the passes held by Essaveth. Beyond them, Corenth is three days’ march away.">
+<figcaption>The Corentine Succession <span>Turn 01</span></figcaption>
+</figure>
+</div>
+<section class="osg-turn">
+<div><div class="osg-label">From the solo game</div>
+<h2>How long can you hold the passes?</h2>
+<p>You play Essaveth. You need two written guarantees before Caldrath’s army moves. You have neither. House Meranto could delay the army’s next loan, but it wants a say in how you collect your tolls.</p>
+<a href="docs/solo_mode.html#appendix-b-a-worked-turn">See how the turn plays out →</a></div>
+<div class="osg-order">
+<div class="osg-label">Essaveth &nbsp; / &nbsp; Private orders</div>
+<dl>
+<dt>Action</dt><dd>Close the northern passes to armed traffic. Post Wardens at every gate.</dd>
+<dt>Outcome</dt><dd>Make Caldrath fight if it wants to cross this turn.</dd>
+<dt>Leverage</dt><dd>We hold the gates. Our garrison has supplies for weeks, and the Wardens know every ledge.</dd>
+</dl></div>
+</section>
+<section class="osg-shelf"><h2>At the table</h2>
+<a href="docs/osg_handbook.html"><span>01</span><strong>The Open Strategy Game Handbook</strong><span>Learn to referee a turn, build a crisis and design factions with conflicting interests.</span><span aria-hidden="true">↗</span></a>
+<a href="docs/contested_ground.html"><span>02</span><strong>Contested Ground</strong><span>Run a group game around a table or by exchanging private orders between sessions.</span><span aria-hidden="true">↗</span></a>
+<a href="docs/solo_mode.html"><span>03</span><strong>Contested Ground: Solo Mode</strong><span>Take one faction and let the others act from their own briefs. Includes a scenario and a generator.</span><span aria-hidden="true">↗</span></a>
+<a href="docs/factionlog.html"><span>04</span><strong>Factionlog</strong><span>Keep track of deals, rulings and consequences across turns.</span><span aria-hidden="true">↗</span></a>
+</section>
+<section class="osg-history"><h2>Where it began</h2><p>Chris Engle’s Matrix Games gave players room to argue for any action they could justify. Tom Mouat helped develop that tradition. Chris McDowall defined the Open Strategy Game format.</p>
+<a href="docs/resources.html">Explore the sources →</a> &nbsp; <a href="docs/blog/index.html">Read the blog →</a></section>
+</div>
+```
