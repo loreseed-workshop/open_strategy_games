@@ -1,0 +1,34 @@
+name: Typst proof
+on:
+  push:
+    branches: [design/field-atlas]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install print typefaces
+        run: |
+          mkdir -p ~/.local/share/fonts
+          for family in Lora Montserrat; do
+            curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/${family,,}/${family}%5Bwght%5D.ttf" -o ~/.local/share/fonts/$family.ttf
+          done
+          fc-cache -f
+      - name: Render Factionlog
+        run: |
+          quarto render docs/factionlog.qmd --to typst
+          mkdir -p proofs
+          cp _site/docs/factionlog.pdf proofs/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typst-proof
+          path: proofs/
+          retention-days: 7
+      - name: Check HTML
+        run: quarto render --to html
