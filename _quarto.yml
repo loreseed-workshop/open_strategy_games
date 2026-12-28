@@ -55,6 +55,7 @@ website:
 brand: _brand.yml
 
 filters:
+  - _extensions/print-diagrams.lua
   - _extensions/gfm-callout.lua
   - _extensions/typst-pagebreak-h1.lua
 

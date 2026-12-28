@@ -37,6 +37,11 @@ jobs:
               doc = pdf.open(root / (name+'.pdf'))
               body = '\n'.join(page.get_text() for page in doc)
               print(name, len(doc), doc[0].get_text(), 'Mermaid source', body.count('flowchart '), 'outliers', [(p.number+1,w[4]) for p in doc for w in p.get_text('words') if w[0]<39 or w[2]>393][:8])
+              assert 'flowchart ' not in body and 'classDef contested' not in body
+              if name in ['osg_handbook','contested_ground']:
+                  assert 'Turn cycle' in body and 'Scenario design' in body and 'Keep Higher Die' in body
+              if name == 'osg_handbook':
+                  assert 'Financial agents →' in body
               assert len(doc)>10 and 'CC BY-SA 4.0' in doc[0].get_text()
           PY
       - uses: actions/upload-artifact@v4
