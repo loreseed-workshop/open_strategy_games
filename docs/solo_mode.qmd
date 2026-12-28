@@ -4,7 +4,19 @@ subtitle: Playing an Open Strategy Game Alone
 author: Roberto Bisceglie
 license: CC BY-SA 4.0
 lang: en
-version: 1.0
+version: "1.0"
+cover-logo: assets/logo.svg
+format:
+  html: {}
+  typst:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    fontsize: 11pt
+    tbl-colwidths: auto
+    template: ../_extensions/typst-template.typ
+    template-partials:
+      - ../_extensions/typst-show.typ
 ---
 
 This document is a complete rules set for playing an Open Strategy Game alone. It builds on [Contested Ground](contested_ground.qmd), but everything you need at the table is here. The [Open Strategy Game Handbook](osg_handbook.qmd) explains the reasoning behind the core rules; [Factionlog](factionlog.qmd) is a notation for keeping your game record.
