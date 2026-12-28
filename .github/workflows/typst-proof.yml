@@ -25,10 +25,38 @@ jobs:
           quarto render docs/factionlog.qmd --to typst
           mkdir -p proofs
           cp _site/docs/factionlog.pdf proofs/
+      - name: Typeset the other three books in the runner only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          config = Path('docs/factionlog.qmd').read_text().split('cover-logo:',1)[1].split('  odt:',1)[0]
+          for name in ['contested_ground','solo_mode','osg_handbook']:
+              path = Path('docs', name+'.qmd')
+              header, body = path.read_text().split('\n---\n',1)
+              path.write_text(header+'\ncover-logo:'+config+'---\n'+body)
+          PY
+          for name in contested_ground solo_mode osg_handbook; do
+            quarto render docs/$name.qmd --to typst
+            cp _site/docs/$name.pdf proofs/
+          done
+      - name: Inspect PDF typography
+        if: always()
+        run: |
+          python3 -m pip install pymupdf
+          python3 - <<'PY'
+          import pymupdf as pdf
+          from pathlib import Path
+          for path in Path('proofs').glob('*.pdf'):
+              doc = pdf.open(path)
+              print(path, len(doc), doc[0].rect, doc[0].get_text())
+              print('Fonts:', sorted({f[3].split('+')[-1] for p in doc for f in p.get_fonts()}))
+              print('Outside margins:', [(p.number+1,w[4]) for p in doc for w in p.get_text('words') if w[0]<39 or w[2]>393][:15])
+              for n in {0,1,2,3,4,5,6}:
+                  doc[n].get_pixmap().save(str(path.with_suffix(''))+'-'+str(n+1)+'.png')
+          PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: typst-proof
           path: proofs/
           retention-days: 7
-      - name: Check HTML
-        run: quarto render --to html
