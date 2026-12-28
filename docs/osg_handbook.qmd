@@ -4,7 +4,19 @@ date: 2026-05-03
 lang: en
 license: CC BY-SA 4.0
 title: The Open Strategy Game Handbook
-version: 1.0
+version: "1.0"
+cover-logo: assets/logo.svg
+format:
+  html: {}
+  typst:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    fontsize: 11pt
+    tbl-colwidths: auto
+    template: ../_extensions/typst-template.typ
+    template-partials:
+      - ../_extensions/typst-show.typ
 ---
 
 # Introduction
