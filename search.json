@@ -987,11 +987,39 @@
     "text": "Why OSG needs a name\n\n\n\n\n\n\n\n\n\n\nJun 4, 2026\n\n\nzeruhur\n\n\n\n\n\nNo matching items"
   },
   {
+    "objectID": "origins.html",
+    "href": "origins.html",
+    "title": "Origins",
+    "section": "",
+    "text": "A player wants to stop an army. What can a banking house do about that?\nThe answer depends on who paid for the army. If the generals borrowed from you, the most consequential piece on the map might be a clause in a loan agreement."
+  },
+  {
+    "objectID": "origins.html#the-matrix-game",
+    "href": "origins.html#the-matrix-game",
+    "title": "Origins",
+    "section": "The Matrix Game",
+    "text": "The Matrix Game\nIn the late 1980s, Chris Engle developed a way of playing wargames in which players could propose an action and argue for its consequences. That shift changed what a player could bring to the table. A banker could make a case for freezing a loan even if the rules had nothing to say about banking.\nTom Mouat helped develop and teach this approach in professional wargaming. Much of the referee’s craft lies in a deceptively simple question. Given what we already know about this situation, how good is the argument?\nExplore Engle’s games and Mouat’s practical guides"
+  },
+  {
+    "objectID": "origins.html#a-name-for-the-game",
+    "href": "origins.html#a-name-for-the-game",
+    "title": "Origins",
+    "section": "A name for the game",
+    "text": "A name for the game\nIn 2021 Chris McDowall and Sam Doebler recognised the family resemblance between their games, Sunrise Expansion and Landover. The name Open Strategy Games gave them a way to talk about what their players were doing. Each player spoke for a faction. They negotiated freely, sent orders in private and discovered what their neighbours had done when the referee published a report.\nRead McDowall’s perspective on Matrix Games"
+  },
+  {
+    "objectID": "origins.html#the-corentine-table",
+    "href": "origins.html#the-corentine-table",
+    "title": "Origins",
+    "section": "The Corentine table",
+    "text": "The Corentine table\nRoberto Bisceglie’s Handbook follows five factions through a succession crisis. Contested Ground puts the procedure in the referee’s hands. Factionlog, adapted from Lonelog, keeps a record of what each faction tried and what the table established.\nThe distinction matters. When Meranto’s auditors enter the treasury, the bankers have succeeded. Whether they have saved Corenth is a question for the next turn.\nFollow the orders on the map"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Open Strategy Games",
+    "title": "Can a bankstop an army?",
     "section": "",
-    "text": "Open Strategy Games\nA reference for faction-scale, argument-driven play\n\n\n\n\n\n📖 Learn\nRead the Open Strategy Games Handbook — the complete guide to running and designing OSG sessions.\n\n\n\n\n⚔️ Play\nContested Ground is a ready-to-use rules framework built on the OSG format.\n\n\n\n\n📋 Log\nFactionlog is the standard notation for recording OSG session events.\n\n\n\n\nOpen Strategy Games are faction-scale, argument-driven games where players control organisations rather than individuals, resolve conflict through reasoned argument and probability, and build shared history through play.\nThe Open Strategy Game format was defined by Chris McDowall, originating in the Matrix Game tradition established by Chris Engle and Tom Mouat. Logo by Delapouite under CC BY 3.0."
+    "text": "Open Strategy Games   /   Field guide\nCan a bankstop an army?\nCaldrath's troops are a day from the pass. You play House Meranto. You have no soldiers there. You do hold the loans that paid for the campaign.\nFollow the turn \u0019 Read the rules \u001a\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCaldrath\nEssaveth\nCorenth\nSaivorn\nMeranto\n\n\n\nN\nSea route\n\n\nCorentine Peninsula ? Debt notice   ? Advance\n\n\n\nAt the table\nIn an Open Strategy Game, each player speaks for a faction. Negotiate freely, then send the referee one order in private. The referee weighs the arguments, rolls for contested outcomes and reports what changed. That report becomes the starting point for your next decision.\n\n01   /   PlayerMake your caseWhat will you do, what do you want, and why should it work?Submit an action \u001a\n02   /   RefereeWeigh the ordersDecide where orders collide and how much leverage each side holds.Run a turn \u001a\n03   /   DesignerSet up a crisisGive every faction a reason to act now and something another player needs.Build a scenario \u001a\n\nPlaying alone? Solo Mode includes the complete rules for one player.\n\n\nThe Corentine Succession   /   Worked example\nTwo orders, one report\nThe Arbiter died twelve days ago. Nobody agrees on who can renew the treaties. Before negotiations begin, two players send their orders.\n01   Meranto calls in the auditors\n\"We invoke the emergency clause. We want the army grounded for thirty days. We have the signed agreements, and the treasury has honoured this clause before.\"\nReferee's ruling. Strong leverage. The dice show 5 and 3. Keep the 5. The review begins and freezes new discretionary spending. Caldrath disputes which payments it covers.\n02   Caldrath takes the pass\n\"Send the advance units into Essaveth's northern pass. We want troops there before the talks. They're already camped at the foot of the pass.\"\nReferee's ruling. Strong leverage. Keep the 6 from 6 and 2. The advance units can move with what they already have. Essaveth's garrison stands down.\n03   The referee publishes the report\nMeranto's auditors are in Caldrath's treasury. Caldrath's army is in Essaveth's pass. The Conclave has issued no statement.\nYou speak for Essaveth. The pass is yours by treaty. What do you say to Caldrath in private before you send your next order?\nRead the Factionlog record \u001a Get the five faction briefs \u001a\n\nWhere it beganHow did a conversation about two campaigns give a name to a way of playing that goes back to Chris Engle's Matrix Games?Read the origins \u001a"
   },
   {
     "objectID": "docs/blog/posts/why-osg-needs-a-name.html",
