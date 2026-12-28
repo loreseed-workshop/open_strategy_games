@@ -1,8 +1,10 @@
 project:
   type: website
   output-dir: _site
+  resources: [assets/strategy.png]
   render:
     - index.qmd
+    - origins.qmd
     - "docs/**/*.md"
     - "docs/**/*.qmd"
     - "!handbook/**"
@@ -13,12 +15,18 @@ website:
   title: "Open Strategy Games"
   description: "A reference for faction-scale, argument-driven play"
   site-url: "https://openstrategygames.github.io/"
-  repo-url: "https://github.com/openstrategygames/osg_resources"
+  repo-url: "https://github.com/openstrategygames/openstrategygames.github.io"
   repo-actions: [issue]
 
+  open-graph:
+    image: assets/strategy.png
+  twitter-card:
+    card-style: summary_large_image
+    image: assets/strategy.png
   navbar:
+    logo: docs/assets/logo.svg
     left:
-      - text: "Learn"
+      - text: "Handbook"
         href: docs/osg_handbook.html
       - text: "Play"
         menu:
@@ -26,8 +34,10 @@ website:
             href: docs/contested_ground.html
           - text: "Solo Mode"
             href: docs/solo_mode.html
-      - text: "Log"
+      - text: "Factionlog"
         href: docs/factionlog.html
+      - text: "Origins"
+        href: origins.qmd
       - text: "Resources"
         href: docs/resources.html
       - text: "Blog"
@@ -51,8 +61,8 @@ filters:
 format:
   html:
     theme:
-      light: [materia, assets/custom.scss]
-      dark:  [darkly, assets/custom.scss]
+      light: [materia, assets/light.scss, assets/custom.scss]
+      dark:  [darkly, assets/dark.scss, assets/custom.scss]
     toc: true
     toc-depth: 3
     include-in-header: assets/fonts.html

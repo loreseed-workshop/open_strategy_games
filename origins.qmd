@@ -1,0 +1,32 @@
+---
+title: "Origins"
+description: "From Chris Engle's Matrix Games to faction play on the Corentine Peninsula."
+toc: false
+format-links: false
+---
+
+A player wants to stop an army. What can a banking house do about that?
+
+The answer depends on who paid for the army. If the generals borrowed from you, the most consequential piece on the map might be a clause in a loan agreement.
+
+## The Matrix Game
+
+In the late 1980s, Chris Engle developed a way of playing wargames in which players could propose an action and argue for its consequences. That shift changed what a player could bring to the table. A banker could make a case for freezing a loan even if the rules had nothing to say about banking.
+
+Tom Mouat helped develop and teach this approach in professional wargaming. Much of the referee's craft lies in a deceptively simple question. Given what we already know about this situation, how good is the argument?
+
+[Explore Engle's games and Mouat's practical guides](docs/resources.qmd)
+
+## A name for the game
+
+In 2021 Chris McDowall and Sam Doebler recognised the family resemblance between their games, *Sunrise Expansion* and *Landover*. The name *Open Strategy Games* gave them a way to talk about what their players were doing. Each player spoke for a faction. They negotiated freely, sent orders in private and discovered what their neighbours had done when the referee published a report.
+
+[Read McDowall's perspective on Matrix Games](https://www.bastionland.com/2021/04/matrix-games-from-rpg-perspective.html)
+
+## The Corentine table
+
+Roberto Bisceglie's [Handbook](docs/osg_handbook.qmd) follows five factions through a succession crisis. [Contested Ground](docs/contested_ground.qmd) puts the procedure in the referee's hands. [Factionlog](docs/factionlog.qmd), adapted from Lonelog, keeps a record of what each faction tried and what the table established.
+
+The distinction matters. When Meranto's auditors enter the treasury, the bankers have succeeded. Whether they have saved Corenth is a question for the next turn.
+
+[Follow the orders on the map](index.qmd#turn)

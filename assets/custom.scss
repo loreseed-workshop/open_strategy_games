@@ -1,39 +1,52 @@
 /*-- scss:defaults --*/
-
-// Trade dress fonts (mirror typst-template.typ)
-$font-family-sans-serif: "Montserrat", sans-serif;
-$font-family-base:        "Lora", serif;
-$headings-font-family:    "Montserrat", sans-serif;
-$headings-font-weight:    700;
-
-// Black navigation bars
-$navbar-bg: #000000;
-$navbar-fg: #ffffff;
+$font-family-sans-serif: "Montserrat", Arial, sans-serif;
+$font-family-base: "Lora", Georgia, serif;
+$headings-font-family: "Montserrat", Arial, sans-serif;
+$navbar-bg: #133b36;
+$navbar-fg: #fffaf0;
 
 /*-- scss:rules --*/
-
-// Navbar inherits body font in Bootstrap — override explicitly
-.navbar,
-.navbar .nav-link,
-.navbar-brand {
-  font-family: "Montserrat", sans-serif;
-}
-
-// Document title: Montserrat Black (matches PDF cover weight)
-.quarto-title h1,
-h1.title {
-  font-family: "Montserrat", sans-serif;
-  font-weight: 900;
-}
-
-// Footer mirrors navbar
-.nav-footer {
-  background-color: #000000;
-  color: rgba(255, 255, 255, 0.8);
-  font-family: "Montserrat", sans-serif;
-
-  a {
-    color: rgba(255, 255, 255, 0.7);
-    &:hover { color: #ffffff; }
-  }
+body { --rust:#a33822; --rule:rgba(81,108,97,.38); }
+body.quarto-dark { --rust:#ffab87; --rule:rgba(182,211,198,.34); }
+.navbar,.nav-footer,.atlas small,.atlas a,.atlas summary,.atlas figcaption {font-family:"Montserrat",Arial,sans-serif}
+.navbar-brand {font-weight:700}
+.navbar-logo {filter:invert(1);mix-blend-mode:screen}
+.nav-footer {background:#133b36;color:#fffaf0}
+.nav-footer a {color:inherit}
+main h1.title,.atlas h1,.atlas h2,.atlas h3 {font-family:"Lora",Georgia,serif;font-weight:600;letter-spacing:-.035em}
+main h1.title {font-size:clamp(2rem,4vw,3.7rem)}
+main:not(:has(.atlas)) h2 {border-color:var(--rule)}
+.atlas {max-width:1180px;margin:auto;padding:0 2%;line-height:1.6}
+.atlas .opening,.atlas .routes {display:grid;grid-template-columns:1fr 1.06fr;align-items:center;gap:4%}
+.atlas .opening {padding:2rem 0 3rem}
+.atlas small {font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--rust);font-weight:700}
+.atlas h1 {font-size:clamp(2.4rem,5.25vw,4.6rem);line-height:1.03;margin:1.1rem 0}
+.atlas .opening p {font-size:1.13rem;max-width:42ch}
+.atlas a {font-weight:700;font-size:.88rem;text-underline-offset:.25em}
+.atlas .cta,.atlas .quiet {display:inline-block;margin:.5rem .85rem 0 0}
+.atlas .cta {background:var(--rust);color:var(--bs-body-bg);padding:.8rem 1rem;text-decoration:none}
+.atlas .cta:hover {text-decoration:underline}
+.atlas figure {margin:0;border:1px solid var(--rule);padding:6px}
+.atlas svg {display:block;width:100%}
+.atlas figcaption {display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.73rem;font-weight:600;margin:.4rem .3rem 0;color:inherit}
+.atlas figcaption strong {color:var(--rust)}
+.atlas figcaption b {color:var(--bs-link-color)}
+.atlas section {border-top:1px solid var(--rule);padding:2.4rem 0;scroll-margin-top:6rem}
+.atlas h2 {font-size:clamp(1.9rem,3vw,2.7rem);margin:.2rem 0 .7rem;border:0;padding:0}
+.atlas p {max-width:76ch}
+.atlas .routes {grid-template-columns:repeat(3,1fr);align-items:stretch;margin:1.8rem 0}
+.atlas .routes div {display:flex;flex-direction:column;border-top:3px solid;padding-top:1rem}
+.atlas h3 {margin:.6rem 0;font-size:1.55rem}
+.atlas .routes a {margin-top:auto}
+.atlas details {border-top:1px solid var(--rule);padding:1rem 0}
+.atlas summary {font-weight:700;cursor:pointer}
+.atlas details p,.atlas blockquote {margin:1rem 0 .4rem}
+.atlas blockquote {font-size:1.2rem;border-color:var(--rust);color:inherit}
+.atlas .links {display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+@media(max-width:850px){
+.atlas .opening,.atlas .routes{grid-template-columns:1fr;gap:1.5rem}
+.atlas .opening{padding:1rem 0 2rem}
+.atlas h1{font-size:clamp(2.1rem,10vw,4rem)}
+.atlas figure{max-width:580px}
+.navbar-title{font-size:1rem}
 }
