@@ -1,1 +1,1 @@
-Sitemap: https://openstrategygames.github.io/sitemap.xml
+Sitemap: https://loreseed.zotiquestgames.com/open_strategy_games/sitemap.xml
