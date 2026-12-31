@@ -14,8 +14,8 @@ project:
 website:
   title: "Open Strategy Games"
   description: "A reference for faction-scale, argument-driven play"
-  site-url: "https://openstrategygames.github.io/"
-  repo-url: "https://github.com/openstrategygames/openstrategygames.github.io"
+  site-url: "https://loreseed.zotiquestgames.com/open_strategy_games/"
+  repo-url: "https://github.com/loreseed-workshop/open_strategy_games"
   repo-actions: [issue]
 
   open-graph:
@@ -44,7 +44,7 @@ website:
         href: docs/blog/index.html
     right:
       - icon: github
-        href: https://github.com/openstrategygames/openstrategygames.github.io
+        href: https://github.com/loreseed-workshop/open_strategy_games
 
   favicon: docs/assets/logo.svg
 
